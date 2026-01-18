@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkflowPlan Pro | Planning & Development Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <span class="logo-text">WorkflowPlan Pro</span>
+            </div>
+            <h1>Plan, Track & Grow Your Business</h1>
+            <p class="tagline">A simple dashboard for small business owners to organize development workflows, track progress, and stay on top of goals — all in one place.</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <h2>Create Your Workflow</h2>
+            <p class="section-desc">Describe your project or task below. We'll help you break it down into actionable steps with multiple workflow variations.</p>
+            
+            <div class="input-group">
+                <label for="projectInput">What are you planning to build or accomplish?</label>
+                <textarea id="projectInput" placeholder="Example: Launch an online store for handmade candles. Need to set up website, create product photos, write descriptions, set up payment processing, and plan marketing campaign..."></textarea>
+            </div>
+
+            <div class="options-row">
+                <div class="option-group">
+                    <label for="prioritySelect">Priority Level</label>
+                    <select id="prioritySelect">
+                        <option value="high">🔴 High Priority</option>
+                        <option value="medium" selected>🟡 Medium Priority</option>
+                        <option value="low">🟢 Low Priority</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label for="timelineSelect">Timeline</label>
+                    <select id="timelineSelect">
+                        <option value="1week">1 Week</option>
+                        <option value="2weeks" selected>2 Weeks</option>
+                        <option value="1month">1 Month</option>
+                        <option value="3months">3 Months</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label for="variationsSelect">Workflow Variations</label>
+                    <select id="variationsSelect">
+                        <option value="2">2 Versions</option>
+                        <option value="3" selected>3 Versions</option>
+                        <option value="4">4 Versions</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="generateBtn" class="primary-btn">
+                <span class="btn-icon">✨</span>
+                Generate Workflow Plans
+            </button>
+        </section>
+
+        <!-- Stats Dashboard -->
+        <section class="stats-section" id="statsSection">
+            <h2>Your Dashboard Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-value" id="totalTasks">0</div>
+                    <div class="stat-label">Total Tasks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="completedTasks">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-value" id="pendingTasks">0</div>
+                    <div class="stat-label">In Progress</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value" id="progressPercent">0%</div>
+                    <div class="stat-label">Progress</div>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection">
+            <h2>Generated Workflow Variations</h2>
+            <p class="section-desc">Choose the approach that works best for your business. Each variation offers a different strategy to achieve your goals.</p>
+            
+            <div class="workflows-grid" id="workflowsGrid">
+                <!-- Workflow cards will be generated here -->
+            </div>
+        </section>
+
+        <!-- Active Tasks Section -->
+        <section class="tasks-section" id="tasksSection">
+            <h2>Your Active Tasks</h2>
+            <p class="section-desc">Track your progress by checking off completed tasks. Your dashboard updates automatically.</p>
+            
+            <div class="tasks-container" id="tasksContainer">
+                <!-- Task items will be generated here -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ for small business owners | WorkflowPlan Pro</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+2️⃣ style.css
+css/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-blue: #2563eb;
+    --primary-blue-dark: #1d4ed8;
+    --primary-blue-light: #3b82f6;
+    --blue-50: #eff6ff;
+    --blue-100: #dbeafe;
+    --blue-200: #bfdbfe;
+    --white: #ffffff;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    --radius-sm: 6px;
+    --radius: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, var(--blue-50) 0%, var(--white) 50%, var(--blue-50) 100%);
+    min-height: 100vh;
+    color: var(--gray-800);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* Header Styles */
+.header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 8px 16px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.logo-icon {
+    font-size: 28px;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.header h1 {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--gray-900);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.tagline {
+    font-size: 18px;
+    color: var(--gray-500);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Section Styles */
+section {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--gray-100);
+}
+
+section h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+}
+
+.section-desc {
+    color: var(--gray-500);
+    margin-bottom: 24px;
+    font-size: 15px;
+}
+
+/* Input Section */
+.input-group {
+    margin-bottom: 24px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: 8px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 16px;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    font-family: inherit;
+    resize: vertical;
+    transition: all 0.2s ease;
+    background: var(--gray-50);
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    background: var(--white);
+    box-shadow: 0 0 0 4px var(--blue-100);
+}
+
+textarea::placeholder {
+    color: var(--gray-400);
+}
+
+.options-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.option-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+}
+
+select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--gray-50);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    background-color: var(--white);
+    box-shadow: 0 0 0 4px var(--blue-100);
+}
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-md), 0 4px 14px 0 rgba(37, 99, 235, 0.3);
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg), 0 6px 20px 0 rgba(37, 99, 235, 0.4);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}
+
+.btn-icon {
+    font-size: 20px;
+}
+
+/* Stats Section */
+.stats-section {
+    display: none;
+}
+
+.stats-section.visible {
+    display: block;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, var(--blue-50) 0%, var(--white) 100%);
+    border: 1px solid var(--blue-100);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary-blue);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--gray-500);
+    font-weight: 500;
+}
+
+.progress-bar-container {
+    height: 12px;
+    background: var(--gray-100);
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+    border-radius: 100px;
+    transition: width 0.5s ease;
+}
+
+/* Results Section */
+.results-section {
+    display: none;
+}
+
+.results-section.visible {
+    display: block;
+}
+
+.workflows-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.workflow-card {
+    background: var(--white);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.workflow-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+}
+
+.workflow-card:hover {
+    border-color: var(--primary-blue);
+    box-shadow: var(--shadow-xl);
+    transform: translateY(-4px);
+}
+
+.workflow-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.workflow-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--blue-100);
+    color: var(--primary-blue);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.workflow-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+}
+
+.workflow-description {
+    font-size: 14px;
+    color: var(--gray-500);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.workflow-steps {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.workflow-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 14px;
+    color: var(--gray-700);
+}
+
+.workflow-steps li:last-child {
+    border-bottom: none;
+}
+
+.step-number {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--blue-100);
+    color: var(--primary-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.workflow-meta {
+    display: flex;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--gray-100);
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--gray-500);
+}
+
+.select-workflow-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 16px;
+    background: var(--blue-50);
+    color: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.select-workflow-btn:hover {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+.workflow-card.selected {
+    border-color: var(--primary-blue);
+    background: var(--blue-50);
+}
+
+.workflow-card.selected .select-workflow-btn {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+/* Tasks Section */
+.tasks-section {
+    display: none;
+}
+
+.tasks-section.visible {
+    display: block;
+}
+
+.tasks-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+}
+
+.task-item:hover {
+    background: var(--white);
+    border-color: var(--gray-300);
+    box-shadow: var(--shadow-sm);
+}
+
+.task-checkbox {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    background: var(--white);
+}
+
+.task-checkbox:hover {
+    border-color: var(--primary-blue);
+}
+
+.task-checkbox.checked {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+.task-checkbox.checked::after {
+    content: '✓';
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 4px;
+}
+
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: var(--gray-400);
+}
+
+.task-meta {
+    font-size: 13px;
+    color: var(--gray-500);
+}
+
+.task-priority {
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.task-priority.high {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.task-priority.medium {
+    background: #fefce8;
+    color: #ca8a04;
+}
+
+.task-priority.low {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 32px;
+    color: var(--gray-400);
+    font-size: 14px;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 24px 16px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .tagline {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 24px 20px;
+    }
+
+    section h2 {
+        font-size: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-value {
+        font-size: 24px;
+    }
+
+    .workflows-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .options-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.workflow-card {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.workflow-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.workflow-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.workflow-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.task-item {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--gray-400);
+}
+
+.empty-state-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.empty-state-text {
+    font-size: 16px;
+}
+
+3️⃣ script.js
+javascript// WorkflowPlan Pro - Main Application Logic
+
+// DOM Elements
+const projectInput = document.getElementById('projectInput');
+const prioritySelect = document.getElementById('prioritySelect');
+const timelineSelect = document.getElementById('timelineSelect');
+const variationsSelect = document.getElementById('variationsSelect');
+const generateBtn = document.getElementById('generateBtn');
+const statsSection = document.getElementById('statsSection');
+const resultsSection = document.getElementById('resultsSection');
+const tasksSection = document.getElementById('tasksSection');
+const workflowsGrid = document.getElementById('workflowsGrid');
+const tasksContainer = document.getElementById('tasksContainer');
+
+// Stats Elements
+const totalTasksEl = document.getElementById('totalTasks');
+const completedTasksEl = document.getElementById('completedTasks');
+const pendingTasksEl = document.getElementById('pendingTasks');
+const progressPercentEl = document.getElementById('progressPercent');
+const progressBar = document.getElementById('progressBar');
+
+// Application State
+let appState = {
+    workflows: [],
+    selectedWorkflow: null,
+    tasks: [],
+    completedTaskIds: new Set()
+};
+
+// Workflow Templates based on different approaches
+const workflowTemplates = {
+    agile: {
+        name: 'Agile Sprint Approach',
+        icon: '🏃',
+        description: 'Fast-paced, iterative development with quick feedback loops. Perfect for projects that need flexibility.',
+        style: 'Fast & Flexible'
+    },
+    waterfall: {
+        name: 'Sequential Planning',
+        icon: '📋',
+        description: 'Step-by-step approach where each phase completes before the next begins. Great for well-defined projects.',
+        style: 'Structured & Predictable'
+    },
+    lean: {
+        name: 'Lean MVP Method',
+        icon: '🎯',
+        description: 'Focus on minimum viable deliverables first, then expand. Ideal for testing ideas quickly.',
+        style: 'Efficient & Focused'
+    },
+    hybrid: {
+        name: 'Hybrid Balanced',
+        icon: '⚖️',
+        description: 'Combines structured planning with flexibility. Best for complex projects with changing requirements.',
+        style: 'Adaptive & Balanced'
+    }
+};
+
+// Task generation keywords
+const taskKeywords = {
+    website: ['Design homepage layout', 'Set up hosting', 'Configure domain', 'Create navigation menu', 'Optimize for mobile', 'Add contact form', 'Set up SSL certificate', 'Create about page'],
+    store: ['Set up product catalog', 'Configure payment gateway', 'Design checkout flow', 'Create shipping options', 'Set up inventory system', 'Add product photos', 'Write product descriptions', 'Configure taxes'],
+    marketing: ['Create social media accounts', 'Design brand guidelines', 'Plan content calendar', 'Set up email marketing', 'Research target audience', 'Create promotional materials', 'Plan launch campaign', 'Set up analytics'],
+    product: ['Define product requirements', 'Create wireframes', 'Build prototype', 'Gather user feedback', 'Refine features', 'Plan launch strategy', 'Create documentation', 'Set up support system'],
+    business: ['Create business plan', 'Set up accounting', 'Register business', 'Open business account', 'Create contracts', 'Set up invoicing', 'Plan pricing strategy', 'Define target market'],
+    general: ['Research and planning', 'Define goals and milestones', 'Allocate resources', 'Create timeline', 'Set up communication', 'Document processes', 'Review and iterate', 'Launch and monitor']
+};
+
+// Generate workflows based on user input
+function generateWorkflows() {
+    const inputText = projectInput.value.trim();
+    
+    if (!inputText) {
+        alert('Please describe your project or task first!');
+        return;
+    }
+
+    const numVariations = parseInt(variationsSelect.value);
+    const priority = prioritySelect.value;
+    const timeline = timelineSelect.value;
+
+    // Analyze input to determine relevant task categories
+    const categories = analyzeInput(inputText);
+    
+    // Generate workflow variations
+    const templateKeys = Object.keys(workflowTemplates);
+    appState.workflows = [];
+
+    for (let i = 0; i < numVariations; i++) {
+        const templateKey = templateKeys[i % templateKeys.length];
+        const template = workflowTemplates[templateKey];
+        
+        const workflow = {
+            id: i + 1,
+            ...template,
+            steps: generateSteps(categories, templateKey, i),
+            estimatedTime: getTimeEstimate(timeline, templateKey),
+            taskCount: 5 + Math.floor(Math.random() * 4)
+        };
+        
+        appState.workflows.push(workflow);
+    }
+
+    // Render workflows
+    renderWorkflows();
+    
+    // Show sections
+    resultsSection.classList.add('visible');
+    
+    // Scroll to results
+    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Analyze user input to determine relevant categories
+function analyzeInput(text) {
+    const lowerText = text.toLowerCase();
+    const categories = [];
+
+    if (lowerText.includes('website') || lowerText.includes('web') || lowerText.includes('site') || lowerText.includes('page')) {
+        categories.push('website');
+    }
+    if (lowerText.includes('store') || lowerText.includes('shop') || lowerText.includes('sell') || lowerText.includes('product') || lowerText.includes('ecommerce')) {
+        categories.push('store');
+    }
+    if (lowerText.includes('market') || lowerText.includes('promote') || lowerText.includes('advertis') || lowerText.includes('campaign') || lowerText.includes('social')) {
+        categories.push('marketing');
+    }
+    if (lowerText.includes('app') || lowerText.includes('software') || lowerText.includes('build') || lowerText.includes('develop')) {
+        categories.push('product');
+    }
+    if (lowerText.includes('business') || lowerText.includes('company') || lowerText.includes('startup') || lowerText.includes('launch')) {
+        categories.push('business');
+    }
+
+    // Default to general if no specific category found
+    if (categories.length === 0) {
+        categories.push('general');
+    }
+
+    return categories;
+}
+
+// Generate steps for a workflow
+function generateSteps(categories, templateKey, variationIndex) {
+    const steps = [];
+    const usedTasks = new Set();
+
+    // Get tasks from relevant categories
+    let availableTasks = [];
+    categories.forEach(cat => {
+        availableTasks = availableTasks.concat(taskKeywords[cat] || []);
+    });
+    
+    // Add general tasks
+    availableTasks = availableTasks.concat(taskKeywords.general);
+
+    // Shuffle tasks based on variation
+    availableTasks = shuffleArray(availableTasks, variationIndex);
+
+    // Select 5-7 unique steps
+    const numSteps = 5 + (variationIndex % 3);
+    
+    for (let i = 0; i < numSteps && i < availableTasks.length; i++) {
+        const task = availableTasks[i];
+        if (!usedTasks.has(task)) {
+            steps.push(modifyTaskForTemplate(task, templateKey, i));
+            usedTasks.add(task);
+        }
+    }
+
+    return steps;
+}
+
+// Modify task wording based on template approach
+function modifyTaskForTemplate(task, templateKey, index) {
+    const prefixes = {
+        agile: ['Sprint:', 'Quick:', 'Iterate on', 'MVP:'],
+        waterfall: ['Phase ' + (index + 1) + ':', 'Complete:', 'Finalize'],
+        lean: ['Essential:', 'Core:', 'Minimum:'],
+        hybrid: ['Flexible:', 'Adapt:', 'Balance:']
+    };
+
+    const prefix = prefixes[templateKey][index % prefixes[templateKey].length];
+    
+    // Sometimes add prefix, sometimes keep original
+    if (index < 2 || Math.random() > 0.5) {
+        return `${prefix} ${task}`;
+    }
+    return task;
+}
+
+// Shuffle array with seed for consistent variations
+function shuffleArray(array, seed) {
+    const newArray = [...array];
+    let currentIndex = newArray.length;
+    let randomValue = seed;
+
+    while (currentIndex !== 0) {
+        randomValue = (randomValue * 9301 + 49297) % 233280;
+        const randomIndex = Math.floor((randomValue / 233280) * currentIndex);
+        currentIndex--;
+        [newArray[currentIndex], newArray[randomIndex]] = [newArray[randomIndex], newArray[currentIndex]];
+    }
+
+    return newArray;
+}
+
+// Get time estimate based on timeline and template
+function getTimeEstimate(timeline, templateKey) {
+    const baseEstimates = {
+        '1week': '5-7 days',
+        '2weeks': '10-14 days',
+        '1month': '3-4 weeks',
+        '3months': '10-12 weeks'
+    };
+
+    const modifiers = {
+        agile: ' (with daily standups)',
+        waterfall: ' (fixed schedule)',
+        lean: ' (rapid delivery)',
+        hybrid: ' (flexible timeline)'
+    };
+
+    return baseEstimates[timeline] + modifiers[templateKey];
+}
+
+// Render workflow cards
+function renderWorkflows() {
+    workflowsGrid.innerHTML = '';
+
+    appState.workflows.forEach((workflow, index) => {
+        const card = document.createElement('div');
+        card.className = 'workflow-card';
+        card.dataset.id = workflow.id;
+
+        const stepsHTML = workflow.steps.map((step, i) => `
+            <li>
+                <span class="step-number">${i + 1}</span>
+                <span>${step}</span>
+            </li>
+        `).join('');
+
+        card.innerHTML = `
+            <div class="workflow-header">
+                <span class="workflow-badge">${workflow.icon} Version ${workflow.id}</span>
+            </div>
+            <h3 class="workflow-title">${workflow.name}</h3>
+            <p class="workflow-description">${workflow.description}</p>
+            <ul class="workflow-steps">
+                ${stepsHTML}
+            </ul>
+            <div class="workflow-meta">
+                <span class="meta-item">⏱️ ${workflow.estimatedTime}</span>
+                <span class="meta-item">📝 ${workflow.taskCount} tasks</span>
+            </div>
+            <button class="select-workflow-btn" onclick="selectWorkflow(${workflow.id})">
+                Select This Workflow
+            </button>
+        `;
+
+        workflowsGrid.appendChild(card);
+    });
+}
+
+// Select a workflow and generate tasks
+function selectWorkflow(workflowId) {
+    // Update UI to show selected
+    document.querySelectorAll('.workflow-card').forEach(card => {
+        card.classList.remove('selected');
+        if (parseInt(card.dataset.id) === workflowId) {
+            card.classList.add('selected');
+        }
+    });
+
+    // Find selected workflow
+    appState.selectedWorkflow = appState.workflows.find(w => w.id === workflowId);
+    
+    // Generate tasks from workflow steps
+    generateTasks();
+    
+    // Show tasks and stats sections
+    statsSection.classList.add('visible');
+    tasksSection.classList.add('visible');
+    
+    // Update dashboard
+    updateDashboard();
+    
+    // Scroll to tasks
+    tasksSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Generate tasks from selected workflow
+function generateTasks() {
+    const priority = prioritySelect.value;
+    const workflow = appState.selectedWorkflow;
+    
+    appState.tasks = workflow.steps.map((step, index) => ({
+        id: index + 1,
+        title: step,
+        priority: index < 2 ? 'high' : (index < 4 ? 'medium' : 'low'),
+        estimatedTime: `${1 + Math.floor(Math.random() * 3)} hours`,
+        completed: false
+    }));
+
+    appState.completedTaskIds = new Set();
+    renderTasks();
+}
+
+// Render task list
+function renderTasks() {
+    tasksContainer.innerHTML = '';
+
+    appState.tasks.forEach(task => {
+        const taskEl = document.createElement('div');
+        taskEl.className = `task-item ${task.completed ? 'completed' : ''}`;
+        taskEl.dataset.id = task.id;
+
+        taskEl.innerHTML = `
+            <div class="task-checkbox ${task.completed ? 'checked' : ''}" onclick="toggleTask(${task.id})"></div>
+            <div class="task-content">
+                <div class="task-title">${task.title}</div>
+                <div class="task-meta">⏱️ Est. ${task.estimatedTime}</div>
+            </div>
+            <span class="task-priority ${task.priority}">${task.priority.charAt(0).toUpperCase() + task.priority.slice(1)}</span>
+        `;
+
+        tasksContainer.appendChild(taskEl);
+    });
+}
+
+// Toggle task completion
+function toggleTask(taskId) {
+    const task = appState.tasks.find(t => t.id === taskId);
+    if (task) {
+        task.completed = !task.completed;
+        
+        if (task.completed) {
+            appState.completedTaskIds.add(taskId);
+        } else {
+            appState.completedTaskIds.delete(taskId);
+        }
+
+        // Update UI
+        const taskEl = document.querySelector(`.task-item[data-id="${taskId}"]`);
+        if (taskEl) {
+            taskEl.classList.toggle('completed', task.completed);
+            taskEl.querySelector('.task-checkbox').classList.toggle('checked', task.completed);
+        }
+
+        // Update dashboard
+        updateDashboard();
+    }
+}
+
+// Update dashboard stats
+function updateDashboard() {
+    const total = appState.tasks.length;
+    const completed = appState.completedTaskIds.size;
+    const pending = total - completed;
+    const progress = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+    // Animate number changes
+    animateValue(totalTasksEl, parseInt(totalTasksEl.textContent), total, 300);
+    animateValue(completedTasksEl, parseInt(completedTasksEl.textContent), completed, 300);
+    animateValue(pendingTasksEl, parseInt(pendingTasksEl.textContent), pending, 300);
+    
+    progressPercentEl.textContent = progress + '%';
+    progressBar.style.width = progress + '%';
+}
+
+// Animate number value changes
+function animateValue(element, start, end, duration) {
+    const startTime = performance.now();
+    
+    function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        const current = Math.round(start + (end - start) * progress);
+        element.textContent = current;
+        
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        }
+    }
+    
+    requestAnimationFrame(update);
+}
+
+// Event Listeners
+generateBtn.addEventListener('click', generateWorkflows);
+
+// Allow Enter key in textarea to not submit (natural behavior)
+projectInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.ctrlKey) {
+        generateWorkflows();
+    }
+});
+
+// Save state to localStorage
+function saveState() {
+    localStorage.setItem('workflowPlanState', JSON.stringify({
+        workflows: appState.workflows,
+        selectedWorkflow: appState.selectedWorkflow,
+        tasks: appState.tasks,
+        completedTaskIds: Array.from(appState.completedTaskIds)
+    }));
+}
+
+// Load state from localStorage
+function loadState() {
+    const saved = localStorage.getItem('workflowPlanState');
+    if (saved) {
+        try {
+            const parsed = JSON.parse(saved);
+            appState.workflows = parsed.workflows || [];
+            appState.selectedWorkflow = parsed.selectedWorkflow;
+            appState.tasks = parsed.tasks || [];
+            appState.completedTaskIds = new Set(parsed.completedTaskIds || []);
+            
+            if (appState.workflows.length > 0) {
+                renderWorkflows();
+                resultsSection.classList.add('visible');
+            }
+            
+            if (appState.tasks.length > 0) {
+                renderTasks();
+                statsSection.classList.add('visible');
+                tasksSection.classList.add('visible');
+                updateDashboard();
+            }
+        } catch (e) {
+            console.log('Could not load saved state');
+        }
+    }
+}
+
+// Auto-save on changes
+const originalToggleTask = toggleTask;
+window.toggleTask = function(taskId) {
+    originalToggleTask(taskId);
+    saveState();
+};
+
+// Save after generating
+const originalGenerateWorkflows = generateWorkflows;
+window.generateWorkflows = function() {
+    originalGenerateWorkflows();
+    saveState();
+};
+
+const originalSelectWorkflow = selectWorkflow;
+window.selectWorkflow = function(workflowId) {
+    originalSelectWorkflow(workflowId);
+    saveState();
+};
+
+// Initialize on load
+document.addEventListener('DOMContentLoaded', loadState);Claude is AI and can make mistakes. Please double-check responses. Opus 4.5Claude is AI and can make mistakes. Please double-check responses.
